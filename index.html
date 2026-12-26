@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>WESTT | Discover What's Next</title>
+<style>
+:root {
+  --bg:#080808;
+  --panel:#171717;
+  --red:#e50914;
+  --white:#fff;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header {
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,8,8,.97);
+  padding:17px 5%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  border-bottom:1px solid #222;
+}
+.logo {
+  font-size:30px;font-weight:900;
+  color:var(--red);letter-spacing:3px;
+}
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav button,.category {
+  background:none;border:0;color:#ddd;
+  cursor:pointer;font-size:14px;
+}
+nav button:hover,.category:hover {color:var(--red)}
+.search {
+  background:#202020;border:1px solid #444;
+  border-radius:25px;padding:10px 15px;
+  color:white;width:min(240px,100%);
+}
+.hero {
+  min-height:390px;padding:70px 6%;
+  display:flex;align-items:flex-end;
+  background:linear-gradient(90deg,#080808 5%,#080808dd 45%,transparent),
+  linear-gradient(0deg,#080808,transparent 70%),
+  url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600')
+  center/cover;
+}
+.hero-content{max-width:570px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:0 0 15px}
+.hero p{color:#ddd;line-height:1.6}
+.primary {
+  background:var(--red);color:white;border:0;
+  padding:13px 23px;border-radius:5px;
+  font-weight:bold;cursor:pointer;margin:8px 8px 0 0;
+}
+.secondary {
+  background:#444;color:white;border:0;
+  padding:13px 23px;border-radius:5px;
+  cursor:pointer;margin-top:8px;
+}
+main{padding:25px 5%}
+.section-title{font-size:22px;margin:25px 0 16px}
+.categories {
+  display:flex;gap:10px;overflow-x:auto;
+  padding:8px 0 20px;
+}
+.category {
+  background:#202020;border-radius:20px;
+  padding:10px 17px;white-space:nowrap;
+}
+.category.active{background:var(--red);color:white}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:17px;
+}
+.movie {
+  min-width:0;background:#141414;
+  border-radius:7px;overflow:hidden;
+  cursor:pointer;transition:.2s;
+}
+.movie:hover{transform:scale(1.035)}
+.movie img {
+  width:100%;aspect-ratio:2/3;
+  object-fit:cover;background:#252525;
+}
+.movie-info{padding:10px}
+.movie-info h3{font-size:14px;margin:0 0 7px}
+.movie-info p{font-size:12px;color:var(--muted);margin:0}
+.row {
+  display:flex;gap:15px;overflow-x:auto;
+  padding:5px 2px 20px;
+}
+.row .movie{flex:0 0 155px}
+.notice {
+  padding:20px;background:#191919;
+  border:1px solid #333;border-radius:8px;
+  color:#ccc;line-height:1.6;margin:20px 0;
+}
+.modal {
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000e;overflow-y:auto;padding:20px;
+}
+.modal-content {
+  max-width:750px;margin:35px auto;
+  background:#171717;border-radius:10px;
+  overflow:hidden;position:relative;
+}
+.modal-content img{width:100%;max-height:350px;object-fit:cover}
+.modal-body{padding:22px}
+.close {
+  position:absolute;right:15px;top:12px;
+  background:#111;color:white;border:0;
+  font-size:25px;border-radius:50%;
+  width:40px;height:40px;cursor:pointer;
+}
+a{color:white;text-decoration:none}
+footer {
+  padding:35px 5%;border-top:1px solid #222;
+  color:#888;text-align:center;line-height:1.8;
+}
+footer strong{color:var(--red)}
+input,button{font-family:inherit}
+@media(max-width:600px){
+ header{padding:13px 4%}
+ nav{order:3;width:100%;overflow-x:auto;padding:5px}
+ .hero{min-height:330px;padding:40px 5%}
+ main{padding:15px 4%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WESTT</div>
+  <nav>
+    <button onclick="home()">Início</button>
+    <button onclick="loadCategory('movie','Filmes')">Filmes</button>
+    <button onclick="loadCategory('tv','Séries')">Séries</button>
+    <button onclick="loadCategory('tv','Doramas')">Doramas</button>
+    <button onclick="loadCategory('animation','Animação')">Animação</button>
+    <button onclick="loadKids()">Kids</button>
+  </nav>
+  <input class="search" id="search" placeholder="Pesquisar filmes e séries..." onkeydown="if(event.key==='Enter') searchMedia()">
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>DISCOVER<br>WHAT'S NEXT.</h1>
+    <p>O teu próximo universo de entretenimento começa aqui. Descobre filmes, séries, animação e muito mais.</p>
+    <button class="primary" onclick="loadCategory('movie','Filmes')">Explorar filmes</button>
+    <button class="secondary" onclick="configure()">Configurar catálogo</button>
+  </div>
+</section>
+
+<main>
+  <div class="notice" id="status">
+    <strong>Bem-vindo à WESTT.</strong><br>
+    Configura a ligação ao TMDB para carregar o catálogo mundial de filmes e séries.
+    <button class="primary" onclick="configure()">Configurar agora</button>
+  </div>
+
+  <h2 class="section-title">Explorar categorias</h2>
+  <div class="categories">
+    <button class="category active" onclick="loadCategory('movie','Todos os filmes',this)">Todos</button>
+    <button class="category" onclick="loadCategory('movie','Ação',this,28)">Ação</button>
+    <button class="category" onclick="loadCategory('movie','Romance',this,10749)">Romance</button>
+    <button class="category" onclick="loadCategory('movie','Drama',this,18)">Drama</button>
+    <button class="category" onclick="loadCategory('movie','Comédia',this,35)">Comédia</button>
+    <button class="category" onclick="loadCategory('movie','Terror',this,27)">Terror</button>
+    <button class="category" onclick="loadCategory('movie','Ficção científica',this,878)">Ficção científica</button>
+    <button class="category" onclick="loadCategory('animation','Animação',this)">Animação</button>
+  </div>
+
+  <h2 class="section-title" id="sectionTitle">Filmes populares</h2>
+  <div class="grid" id="catalog"></div>
+
+  <h2 class="section-title">Mais entretenimento</h2>
+  <div class="grid">
+    <div class="movie" onclick="external('music')">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500" alt="Música">
+      <div class="movie-info"><h3>WESTT Music</h3><p>Descobre música</p></div>
+    </div>
+    <div class="movie" onclick="external('video')">
+      <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=500" alt="Vídeos">
+      <div class="movie-info"><h3>Vídeos virais</h3><p>Vídeos e tendências</p></div>
+    </div>
+    <div class="movie" onclick="external('news')">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500" alt="Notícias">
+      <div class="movie-info"><h3>WESTT News</h3><p>Notícias do mundo</p></div>
+    </div>
+    <div class="movie" onclick="external('tech')">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500" alt="Tecnologia">
+      <div class="movie-info"><h3>Tecnologia</h3><p>Novidades digitais</p></div>
+    </div>
+    <div class="movie" onclick="external('ai')">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500" alt="Inteligência artificial">
+      <div class="movie-info"><h3>WESTT AI</h3><p>Vídeos de inteligência artificial</p></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="details">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<footer>
+ <strong>WESTT</strong> — Discover What's Next.<br>
+ Entretenimento, descoberta e tecnologia.<br>
+ <span>Os filmes e séries pertencem aos respetivos titulares.</span>
+</footer>
+
+<script>
+const BASE='https://api.themoviedb.org/3';
+const IMG='https://image.tmdb.org/t/p/w500';
+let token=localStorage.getItem('westt_tmdb')||'';
+let currentItems=[];
+
+function configure(){
+ const value=prompt('Cola aqui o teu TMDB API Read Access Token:');
+ if(value===null)return;
+ if(!value.trim()){alert('Não introduziste nenhum token.');return;}
+ token=value.trim();
+ localStorage.setItem('westt_tmdb',token);
+ document.getElementById('status').innerHTML='<strong>Ligação configurada.</strong><br>A carregar catálogo...';
+ home();
+}
+
+async function api(path){
+ if(!token)throw new Error('Configura primeiro a ligação ao TMDB.');
+ const response=await fetch(BASE+path,{
+  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json;charset=utf-8'}
+ });
+ if(!response.ok)throw new Error('Erro na ligação ao catálogo ('+response.status+'). Confirma o token.');
+ return response.json();
+}
+
+function movieCard(item,type){
+ const title=item.title||item.name||'Sem título';
+ const image=item.poster_path?IMG+item.poster_path:'';
+ return `
+ <div class="movie" onclick="showDetails(${item.id},'${type}')">
+  <img src="${image}" alt="${title.replace(/"/g,'')}" loading="lazy"
+  onerror="this.style.opacity='.15'">
+  <div class="movie-info">
+   <h3>${escapeHTML(title)}</h3>
+   <p>★ ${item.vote_average?item.vote_average.toFixed(1):'Sem avaliação'}
+   · ${(item.release_date||item.first_air_date||'').slice(0,4)}</p>
+  </div>
+ </div>`;
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadCategory(type,title,button,genre){
+ document.getElementById('sectionTitle').textContent=title;
+ document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const catalog=document.getElementById('catalog');
+ catalog.innerHTML='<p>A carregar...</p>';
+ try{
+  let path;
+  if(type==='animation'){
+   path='/discover/movie?with_genres=16&sort_by=popularity.desc&language=pt-PT';
+  }else if(genre){
+   path='/discover/'+type+'?with_genres='+genre+'&sort_by=popularity.desc&language=pt-PT';
+  }else{
+   path='/'+(type==='tv'?'tv':'movie')+'/popular?language=pt-PT';
+  }
+  const data=await api(path);
+  currentItems=data.results||[];
+  catalog.innerHTML=currentItems.map(x=>movieCard(x,type==='tv'?'tv':'movie')).join('')||'<p>Não foram encontrados resultados.</p>';
+  document.getElementById('status').style.display='none';
+ }catch(e){catalog.innerHTML='<div class="notice">'+escapeHTML(e.message)+'<br><button class="primary" onclick="configure()">Configurar ligação</button></div>';}
+}
+
+async function loadKids(){
+ document.getElementById('sectionTitle').textContent='WESTT Kids';
+ const catalog=document.getElementById('catalog');
+ catalog.innerHTML='<p>A carregar animações familiares...</p>';
+ try{
+  const data=await api('/discover/movie?with_genres=16,10751&certification_country=US&certification.lte=PG&sort_by=popularity.desc&language=pt-PT');
+  currentItems=data.results||[];
+  catalog.innerHTML=currentItems.map(x=>movieCard(x,'movie')).join('');
+ }catch(e){catalog.innerHTML='<p>'+escapeHTML(e.message)+'</p>';}
+}
+
+async function searchMedia(){
+ const q=document.getElementById('search').value.trim();
+ if(!q)return;
+ document.getElementById('sectionTitle').textContent='Pesquisa: '+q;
+ const catalog=document.getElementById('catalog');
+ catalog.innerHTML='<p>A pesquisar...</p>';
+ try{
+  const data=await api('/search/multi?query='+encodeURIComponent(q)+'&language=pt-PT&include_adult=false');
+  currentItems=data.results||[];
+  catalog.innerHTML=currentItems.filter(x=>['movie','tv'].includes(x.media_type))
+  .map(x=>movieCard(x,x.media_type)).join('')||'<p>Não foram encontrados resultados.</p>';
+ }catch(e){catalog.innerHTML='<p>'+escapeHTML(e.message)+'</p>';}
+}
+
+async function showDetails(id,type){
+ try{
+  const item=await api('/'+type+'/'+id+'?language=pt-PT');
+  const title=item.title||item.name;
+  const image=item.backdrop_path? 'https://image.tmdb.org/t/p/w1280'+item.backdrop_path:
+  (item.poster_path?IMG+item.poster_path:'');
+  const trailer=await api('/'+type+'/'+id+'/videos?language=pt-PT');
+  const video=(trailer.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer');
+  document.getElementById('detailContent').innerHTML=`
+   <img src="${image}" alt="">
+   <div class="modal-body">
+    <h2>${escapeHTML(title)}</h2>
+    <p>★ ${item.vote_average?item.vote_average.toFixed(1):'Sem avaliação'}</p>
+    <p>${escapeHTML(item.overview||'Não existe descrição disponível em português.')}</p>
+    <button class="primary" ${video?'':'disabled'} onclick="${video?`window.open('https://www.youtube.com/watch?v=${video.key}','_blank')`:''}">Ver trailer</button>
+    <button class="secondary" onclick="window.open('https://www.justwatch.com/pt/pesquisa?q='+encodeURIComponent('${escapeHTML(title)}'),'_blank')">Onde assistir legalmente</button>
+   </div>`;
+  document.getElementById('details').style.display='block';
+ }catch(e){alert('Não foi possível carregar os detalhes: '+e.message);}
+}
+
+function closeModal(){document.getElementById('details').style.display='none';}
+document.getElementById('details').addEventListener('click',e=>{
+ if(e.target.id==='details')closeModal();
+});
+
+function external(type){
+ const urls={
+ music:'https://www.youtube.com/',
+ video:'https://www.youtube.com/feed/trending',
+ news:'https://news.google.com/',
+ tech:'https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZ4ZERBU0FtVnVLQUFQAQ',
+ ai:'https://www.youtube.com/results?search_query=AI+videos'
+ };
+ window.open(urls[type],'_blank');
+}
+
+function home(){
+ if(token){
+  loadCategory('movie','Filmes populares');
+ }else{
+  document.getElementById('status').style.display='block';
+ }
+}
+
+if(token)home();
+</script>
+</body>
+</html>
